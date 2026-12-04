@@ -81,6 +81,12 @@ export const createPartner = (line: Line): Partner => ({
   isCalling: false
 });
 
+export const measurePercent = (
+  tokens: number | undefined,
+  window: number | null
+): number | undefined =>
+  tokens === undefined || window === null ? undefined : Math.round((tokens / window) * MAX_PERCENT);
+
 export const findStageForPercent = (percent: number, thresholds: Thresholds): Stage =>
   listThresholds(thresholds).find(([, threshold]) => percent >= threshold)?.[0] ?? 'Baby I';
 

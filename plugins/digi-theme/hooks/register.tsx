@@ -7,6 +7,7 @@ import {
   DEFAULT_THRESHOLDS,
   hatchPartner,
   measurePartner,
+  measurePercent,
   reactPartner,
   readThresholds,
   QUESTION_TOOLS,
@@ -34,6 +35,7 @@ const PARTNER_LIST = [...LINES.map((line) => line.partner), RANDOM].join(', ');
 let partner: Partner = createPartner(DEFAULT_LINE);
 let tick = 0;
 let percent = 0;
+let compactWindow: number | null = null;
 let bandId: string | null = null;
 let sentRgba: string | null = null;
 let sentSvg: string | null = null;
@@ -120,9 +122,10 @@ const encodeFrame = (): string => {
     : encodeScenePixels(scenePixels);
 };
 
-const measureContext = async (engine: EngineInterface): Promise<void> => {
-  const { context } = await engine.session.usage();
-  percent = context.percent ?? percent;
+const measureContext = async (engine: EngineInterface, isWindowRead = false): Promise<void> => {
+  const { context } = await engine.session.usage(isWindowRead ? { breakdown: 'summary' } : undefined);
+  compactWindow = context.breakdown?.rawMaxTokens ?? compactWindow;
+  percent = measurePercent(context.tokens, compactWindow) ?? context.percent ?? percent;
   changePartner(measurePartner(partner, percent, thresholds ?? DEFAULT_THRESHOLDS));
 };
 
@@ -233,7 +236,7 @@ const registerReactionHooks = (hook: On): void => {
       const answered = callPartner(partner, false);
       partner =
         event.reason === 'answer' ? reactPartner(answered, 'happy', countBeats()) : answered;
-      await measureContext(engine);
+      await measureContext(engine, true);
     }
     return proceed(event);
   });

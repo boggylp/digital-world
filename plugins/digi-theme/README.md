@@ -22,7 +22,7 @@ In the terminal, the partner takes 8 columns and 4 rows, and hides when the band
 
 ### How the partner grows
 
-The form follows the session's context usage:
+The form follows the session's context usage, measured against the window where auto-compaction runs, so the partner reaches Mega before compaction:
 
 | Context used | Stage | Agumon line |
 | --- | --- | --- |

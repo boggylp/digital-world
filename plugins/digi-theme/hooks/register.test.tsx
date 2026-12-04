@@ -191,6 +191,25 @@ test('band_CompactionFromChampion_SettlesOnAgumon', async (engine, hook) => {
   expect(await readBandImage(engine)).toEqual(encodePartner('Agumon', 120));
 });
 
+test('band_ContextNearCompactWindow_ShowsMega', async (engine, hook) => {
+  const reading = { tokens: 370_000, window: 1_000_000, percent: 37, compactWindow: 400_000 };
+  const clock = stubEngine(hook, () => reading);
+  mock.store(hook);
+  hook('turn.complete', (_engine, event) => ({ text: event.answer }));
+  await startSession(engine);
+  await engine.prompt.submit({ text: 'hello', wait: false, origin: { kind: 'composer' } });
+  await engine.turn.complete({
+    answer: 'done',
+    durationMs: 1000,
+    isAborted: false,
+    turnId: 'turn-1',
+    reason: 'answer'
+  });
+  await clock.advance(AFTER_SCENES_MS);
+
+  expect(await readBandImage(engine)).toEqual(encodeUpFrame('WarGreymon', 6));
+});
+
 test('band_ChampionSetTo50_StaysAgumonAt40', { options: { champion_percent: 50, ultimate_percent: 60, mega_percent: 80 } }, async (engine, hook) => {
   const clock = stubEngine(hook, () => 40);
   mock.store(hook);

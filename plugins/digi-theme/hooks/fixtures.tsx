@@ -1,4 +1,4 @@
-import type { On } from 'claude-code';
+import type { On, SessionContextBreakdown, SessionContextUsage } from 'claude-code';
 import { mock, type Engine, type MockClock } from 'claude-code/testing';
 import { readPartnerPixels } from '../src/animation.ts';
 import { createPartner, type Reaction } from '../src/partner.ts';
@@ -34,9 +34,46 @@ export const BAND = {
 
 export const IMAGE_TERMINAL = { TERM_PROGRAM: 'ghostty' };
 
+export type CompactReading = {
+  tokens: number;
+  window: number;
+  percent: number;
+  compactWindow: number;
+};
+
+const createBreakdown = ({ tokens, compactWindow }: CompactReading): SessionContextBreakdown => ({
+  categories: [],
+  totalTokens: tokens,
+  maxTokens: compactWindow,
+  rawMaxTokens: compactWindow,
+  autocompactSource: 'settings',
+  percentage: 0,
+  gridRows: [],
+  model: 'stub',
+  memoryFiles: [],
+  mcpTools: [],
+  agents: [],
+  autoCompactThreshold: compactWindow,
+  isAutoCompactEnabled: true,
+  apiUsage: null
+});
+
+const readStubContext = (
+  reading: number | CompactReading,
+  isBreakdownAsked: boolean
+): SessionContextUsage =>
+  typeof reading === 'number'
+    ? { window: 200_000, percent: reading }
+    : {
+        window: reading.window,
+        tokens: reading.tokens,
+        percent: reading.percent,
+        ...(isBreakdownAsked ? { breakdown: createBreakdown(reading) } : {})
+      };
+
 export const stubEngine = (
   hook: On,
-  readPercent: () => number,
+  readContext: () => number | CompactReading,
   environment: Record<string, string> = IMAGE_TERMINAL
 ): MockClock => {
   mock.env(hook, environment);
@@ -47,8 +84,12 @@ export const stubEngine = (
     const { Text } = engine.ui.resolve(event);
     return <Text>prompt hint</Text>;
   });
-  hook('session.usage', () => ({
-    value: { startedAt: 0, context: { window: 200_000, percent: readPercent() }, rateLimits: [] }
+  hook('session.usage', (_engine, event) => ({
+    value: {
+      startedAt: 0,
+      context: readStubContext(readContext(), event.breakdown !== undefined),
+      rateLimits: []
+    }
   }));
   return mock.clock(hook);
 };
