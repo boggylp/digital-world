@@ -53,6 +53,13 @@ describe('splitBlocks fences', () => {
     expect(splitBlocks('```sh\n# comment\n```')).toStrictEqual([{ kind: 'code', language: 'sh', source: '# comment' }]);
   });
 
+  it('splitBlocks_FenceIndentedInListItem_RemovesThatIndentFromBody', () => {
+    expect(splitBlocks('1. step\n\n   ```diff\n   -old\n   +new\n     kept\n   ```')).toStrictEqual([
+      { kind: 'markdown', text: '1. step' },
+      { kind: 'code', language: 'diff', source: '-old\n+new\n  kept' }
+    ]);
+  });
+
   it('splitBlocks_UnclosedFence_RunsToEnd', () => {
     expect(splitBlocks('```py\nprint(1)')).toStrictEqual([{ kind: 'code', language: 'py', source: 'print(1)' }]);
   });

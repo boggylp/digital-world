@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-04
+
+### Fixed
+
+- A code block inside a list item gets its colors. Its lines kept the list's indentation, so a `diff` block didn't show red or green.
+
 ## [0.5.0] - 2026-11-22
 
 ### Breaking
@@ -104,7 +110,6 @@ All notable changes to this plugin are documented here. The format follows [Keep
 - Every form draws at the same height, from babies to Megas.
 - The Veemon and Salamon lines use the Digimon UP sprites, like the other lines.
 - Salamon's line digivolves to Magnadramon, because the Digimon UP sprites have no Ophanimon.
-
 - The image partner in the terminal takes 4 columns by 2 rows, half its earlier width and height.
 
 ## [agent-digitama 0.1.0] - 2026-11-14

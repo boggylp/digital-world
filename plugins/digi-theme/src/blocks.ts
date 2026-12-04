@@ -14,7 +14,7 @@ export type Block =
 
 type Found = { block: Block; end: number };
 
-const FENCE = /^ {0,3}(?<marker>`{3,}|~{3,})\s*(?<language>[\w+#.-]*)/u;
+const FENCE = /^(?<indent> {0,3})(?<marker>`{3,}|~{3,})\s*(?<language>[\w+#.-]*)/u;
 const HEADING = /^ {0,3}(?<marks>#{1,6})\s+(?<text>.+?)(?:\s+#+)?\s*$/u;
 const IMAGE_LINE = /^\s*!\[(?<alt>[^\]]*)\]\(<?(?<source>[^)\s>]+)>?(?:\s+"[^"]*")?\)\s*$/u;
 const MERMAID_FLOWCHART = /^\s*(?:graph|flowchart)\b/u;
@@ -42,7 +42,9 @@ const findBlock = (lines: readonly string[], index: number): Found | undefined =
   const fence = FENCE.exec(line)?.groups;
   if (fence?.marker) {
     const end = findFenceEnd(lines, index, fence.marker);
-    return { block: createFencedBlock(fence.language ?? '', lines.slice(index + 1, end).join('\n')), end };
+    const fenceIndent = new RegExp(`^ {0,${fence.indent?.length ?? 0}}`, 'u');
+    const body = lines.slice(index + 1, end).map(bodyLine => bodyLine.replace(fenceIndent, ''));
+    return { block: createFencedBlock(fence.language ?? '', body.join('\n')), end };
   }
   const heading = HEADING.exec(line)?.groups;
   if (heading?.marks && heading.text) return { block: { kind: 'heading', level: heading.marks.length, text: heading.text }, end: index };
