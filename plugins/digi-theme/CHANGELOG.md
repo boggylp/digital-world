@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.2] - 2026-12-05
+
+### Fixed
+
+- The partner digivolves against the window where automatic compaction runs, so it shows its Mega form before compaction. It measured against the model's whole window, so with a 1M model compacting at 400k it showed only its Champion form.
+
 ## [0.5.1] - 2026-12-04
 
 ### Fixed
