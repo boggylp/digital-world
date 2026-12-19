@@ -2,10 +2,10 @@
 
 Digimon Adventure flavored mods for Claude Code. One marketplace holds them.
 
-| Plugin | What it does |
-| --- | --- |
-| [digi-theme](plugins/digi-theme/README.md) | A pixel partner above the prompt that hatches and digivolves as the context window fills, and a watercolor-sky look with charts, flow graphs, inline images and clickable paths |
-| [paste-path](plugins/paste-path/README.md) | Paste a clipboard image as its saved file path, with one PowerShell 7 process |
+| Plugin | Version | What it does |
+| --- | --- | --- |
+| [digi-theme](plugins/digi-theme/README.md) | [![digi-theme version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fboggylp%2Fdigital-world%2Fmain%2Fplugins%2Fdigi-theme%2F.claude-plugin%2Fplugin.json&query=%24.version&label=&prefix=v)](plugins/digi-theme/CHANGELOG.md) | A pixel partner above the prompt that hatches and digivolves as the context window fills, and a watercolor-sky look with charts, flow graphs, inline images and clickable paths |
+| [paste-path](plugins/paste-path/README.md) | [![paste-path version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fboggylp%2Fdigital-world%2Fmain%2Fplugins%2Fpaste-path%2F.claude-plugin%2Fplugin.json&query=%24.version&label=&prefix=v)](plugins/paste-path/CHANGELOG.md) | Paste a clipboard image as its saved file path, with one PowerShell 7 process |
 
 ## Install
 
