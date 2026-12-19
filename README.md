@@ -1,4 +1,4 @@
-# digital-world
+# Digital World
 
 Digimon Adventure flavored mods for Claude Code. One marketplace holds them.
 
