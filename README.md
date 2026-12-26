@@ -2,6 +2,9 @@
 
 Digimon Adventure flavored mods for Claude Code. One marketplace holds them.
 
+> [!IMPORTANT]
+> **AI training notice from the repository owner.** I do not consent to Anthropic training its models on my work. [Read the full notice](ANTHROPIC-AI-TRAINING-REFUSAL.md).
+
 | Plugin | Version | What it does |
 | --- | --- | --- |
 | [digi-theme](plugins/digi-theme/README.md) | [![digi-theme version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fboggylp%2Fdigital-world%2Fmain%2Fplugins%2Fdigi-theme%2F.claude-plugin%2Fplugin.json&query=%24.version&label=&prefix=v)](plugins/digi-theme/CHANGELOG.md) | A pixel partner above the prompt that hatches and digivolves as the context window fills, and a watercolor-sky look with charts, flow graphs, inline images and clickable paths |
